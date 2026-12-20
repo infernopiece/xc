@@ -1,0 +1,579 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <base href="/" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Brixvo · Beta 0.4.27</title>
+    <meta name="build" content="beta-0.4.27" />
+    <meta name="robots" content="noindex,nofollow" />
+    <link rel="icon" href="assets/favicon.png" type="image/png" />
+    <link rel="stylesheet" href="style-0427.css" />
+  </head>
+  <body class="auth-open">
+    <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+      <filter id="snowLogo" color-interpolation-filters="sRGB">
+        <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  5 3 4 1 -1.65"/>
+      </filter>
+    </svg>
+
+    <section id="authPage" class="auth-page" aria-label="Brixvo account">
+      <div class="auth-layout">
+        <div class="auth-brand">
+          <img src="assets/logo.png" alt="" />
+          <img class="brand-wordmark" src="assets/wordmark.svg" alt="Brixvo" />
+        </div>
+        <div class="auth-content" id="authContent">
+          <span class="boot-spinner" id="bootIndicator" role="status" aria-label="Loading account"></span>
+        </div>
+      </div>
+      <div class="auth-footer">
+        <span>Brixvo Beta 0.4.27</span>
+        <button onclick="toggleTheme()">Switch theme</button>
+      </div>
+    </section>
+    <script>
+      (() => {
+        const content = document.getElementById('authContent');
+        let timer;
+        let stage = 'the Brixvo scripts';
+        let failedFile = '';
+        function offerRecovery() {
+          const spinner = content.querySelector('#bootIndicator');
+          if (!spinner || document.getElementById('authPage').hidden) return;
+          spinner.outerHTML = '<div class="auth-form-wrap boot-retry"><h1>Loading is taking too long</h1><p role="status"></p><button class="primary auth-submit" onclick="location.reload()">Retry</button><p class="auth-alternate"><a href="/?signin=fresh">Sign in with a fresh session</a></p><p class="muted">A fresh session uses this tab only. Your saved sign-in stays on this device.</p></div>';
+          content.querySelector('[role=status]').textContent = failedFile ? 'Could not load ' + failedFile + '. Reload the page.' : 'Waiting for ' + stage + '.';
+        }
+        window.accountStage = name => {stage = name};
+        window.watchAccount = () => {
+          clearTimeout(timer);
+          timer = setTimeout(offerRecovery, 8000);
+        };
+        addEventListener('error', event => {
+          if (!(event.target instanceof HTMLScriptElement) || !event.target.src) return;
+          failedFile = new URL(event.target.src).pathname.split('/').pop();
+          offerRecovery();
+        }, true);
+        window.watchAccount();
+      })();
+    </script>
+    <noscript>Enable JavaScript to sign in to Brixvo.</noscript>
+    <script src="beta0427/appearance.js"></script>
+    <div id="siteShell" hidden>
+      <header class="site-header">
+        <div class="topbar">
+          <button class="brand" aria-label="Brixvo home" onclick="goHome()">
+            <img class="brand-symbol" src="assets/logo.png" alt="" />
+            <img class="brand-wordmark" src="assets/wordmark.svg" alt="" />
+          </button>
+          <div class="searchbox">
+            <svg
+              class=""
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="10.5" cy="10.5" r="6.5" />
+              <path d="m16 16 4 4" />
+            </svg>
+            <input
+              class="search"
+              placeholder="Search Brixvo"
+              oninput="searchProjects()"
+              id="search"
+              aria-label="Search projects, creators and studios"
+            />
+            <kbd>Ctrl K</kbd>
+          </div>
+
+          <div class="headtools">
+            <button class="headericon createbutton" title="Create" aria-label="Create" onclick="create()">
+              <svg
+                class=""
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M12 5v14M5 12h14" />
+              </svg>
+              <span>Create</span>
+            </button>
+            <button
+              class="headericon"
+              id="messagesButton"
+              title="Notifications"
+              aria-label="Notifications"
+              onclick="openMessages()"
+            >
+              <svg
+                class=""
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4" />
+              </svg>
+              <span id="messageBadge" class="message-badge" hidden></span>
+            </button>
+            <span class="headsep"></span>
+            <div class="account-dropdown" id="accountDropdown">
+              <button
+                class="accountbutton"
+                id="accountToggle"
+                onclick="openAccountSwitcher()"
+                aria-label="Account menu"
+                aria-expanded="false"
+                aria-controls="accountMenu"
+              >
+                <span class="avatar" id="account">G</span>
+                <span id="accountname"><span class="account-label">guest</span></span>
+                <svg
+                  class=""
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 10 3 3 3-3" />
+                </svg>
+              </button>
+              <div id="accountMenu" class="account-menu" aria-label="Account options" hidden></div>
+            </div>
+          </div>
+        </div>
+        <div class="header-navigation">
+          <nav class="community-shortcuts" aria-label="Community">
+            <button data-mode="Home" onclick="goHome()">Home</button>
+            <button data-mode="Explore" onclick="explore()">
+              <svg
+                class=""
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <circle cx="12" cy="12" r="9" />
+                <path d="m15.5 8.5-2 5-5 2 2-5z" />
+              </svg>
+              <span>Explore</span>
+            </button>
+            <button data-mode="Following" onclick="mode('Following')">Following</button>
+            <button data-community="Studios" onclick="communityPage('Studios')">
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                aria-hidden="true"
+              >
+                <rect x="3" y="7" width="18" height="14" rx="3" />
+                <path d="M7 7V4h10v3M8 12h8M8 16h5" />
+              </svg>
+              Studios
+            </button>
+            <button data-community="Activity" onclick="communityPage('Activity')">
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                aria-hidden="true"
+              >
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 7v5l3 2" />
+              </svg>
+              Activity
+            </button>
+            <button data-community="Announcements" onclick="communityPage('Announcements')">
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="m4 10 13-5v14L4 15zM7 16l2 5h3l-2-4M20 9v6" />
+              </svg>
+              Announcements
+            </button>
+            <button data-mode="Library" onclick="openLibrary()">
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1Z" />
+              </svg>
+              Library
+            </button>
+            <button data-mode="My projects" onclick="profile()">
+              <svg
+                class=""
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+              </svg>
+              <span>My projects</span>
+            </button>
+          </nav>
+        </div>
+      </header>
+      <main class="wrap">
+        <div id="status" class="statusline" role="status" hidden></div>
+        <button id="connectionRetry" class="secondary" hidden onclick="refresh()">Retry connection</button>
+
+        <section id="hero" class="dashboard home-front">
+          <section class="landing-hero" aria-labelledby="homeGreeting">
+            <div class="landing-inner">
+              <div class="landing-copy">
+                <h1 id="homeGreeting"></h1>
+                <p id="homeIntro"></p>
+                <div class="landing-actions" id="homeActions">
+                </div>
+              </div>
+              <img
+                class="landing-art"
+                src="assets/hero-illustration.svg"
+                alt="Colorful coding blocks and a space game with a rocket and planet"
+                width="520"
+                height="250"
+                decoding="async"
+              />
+            </div>
+          </section>
+          <div id="landingNav"></div>
+          <div role="group" class="quick-topics" aria-label="Explore by category" id="quickTopics"></div>
+          <section class="front-panel front-shelf" id="featured" hidden aria-labelledby="frontFeaturedTitle">
+            <div class="section front-bar"><h2 id="frontFeaturedTitle">Featured Projects</h2></div>
+            <div class="landing-shelf-row">
+              <button
+                class="shelf-arrow"
+                aria-label="Scroll projects left"
+                onclick="scrollHomeShelf('featuredGrid',-1)"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  width="20"
+                  height="20"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  aria-hidden="true"
+                >
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="m13.5 8-4 4 4 4" />
+                </svg>
+              </button>
+              <div
+                class="grid front-track"
+                id="featuredGrid"
+                aria-label="Featured Projects"
+                tabindex="0"
+              ></div>
+              <button
+                class="shelf-arrow"
+                aria-label="Scroll projects right"
+                onclick="scrollHomeShelf('featuredGrid',1)"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  width="20"
+                  height="20"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  aria-hidden="true"
+                >
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="m10.5 8 4 4-4 4" />
+                </svg>
+              </button>
+            </div>
+          </section>
+          <section class="front-panel front-shelf" id="homePlayed" hidden aria-labelledby="frontPlayedTitle">
+            <div class="section front-bar">
+              <h2 id="frontPlayedTitle">Recently played</h2>
+              <button onclick="openLibrary();setLibraryTab('recent')">View all</button>
+            </div>
+            <div class="landing-shelf-row">
+              <button
+                class="shelf-arrow"
+                aria-label="Scroll projects left"
+                onclick="scrollHomeShelf('homePlayedGrid',-1)"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  width="20"
+                  height="20"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  aria-hidden="true"
+                >
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="m13.5 8-4 4 4 4" />
+                </svg>
+              </button>
+              <div
+                id="homePlayedGrid"
+                class="grid front-track"
+                aria-label="Recently played projects"
+                tabindex="0"
+              ></div>
+              <button
+                class="shelf-arrow"
+                aria-label="Scroll projects right"
+                onclick="scrollHomeShelf('homePlayedGrid',1)"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  width="20"
+                  height="20"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  aria-hidden="true"
+                >
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="m10.5 8 4 4-4 4" />
+                </svg>
+              </button>
+            </div>
+          </section>
+          <div class="front-updates">
+            <section class="front-panel home-activity-panel" aria-labelledby="frontActivityTitle">
+              <div class="section front-bar">
+                <h2 id="frontActivityTitle">What's Happening</h2>
+                <button onclick="communityPage('Activity')">View all</button>
+              </div>
+              <div id="homeActivity" class="front-body">
+                <p class="front-empty" role="status">Loading…</p>
+              </div>
+            </section>
+            <section class="front-panel home-news-panel" aria-labelledby="frontNewsTitle">
+              <div class="section front-bar">
+                <h2 id="frontNewsTitle">Brixvo News</h2>
+                <button onclick="communityPage('Announcements')">View all</button>
+              </div>
+              <div id="homeNews" class="front-news front-body">
+                <p class="front-empty" role="status">Loading…</p>
+              </div>
+            </section>
+          </div>
+          <section class="front-panel front-shelf" id="recent" aria-labelledby="frontRecentTitle">
+            <div class="section front-bar">
+              <h2 id="frontRecentTitle">Recently shared projects</h2>
+              <button onclick="explore();setExploreOrder('newest')">View all</button>
+            </div>
+            <div class="landing-shelf-row">
+              <button
+                class="shelf-arrow"
+                aria-label="Scroll projects left"
+                onclick="scrollHomeShelf('recentGrid',-1)"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  width="20"
+                  height="20"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  aria-hidden="true"
+                >
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="m13.5 8-4 4 4 4" />
+                </svg>
+              </button>
+              <div
+                class="grid front-track"
+                id="recentGrid"
+                aria-label="Recently shared projects"
+                tabindex="0"
+              ></div>
+              <button
+                class="shelf-arrow"
+                aria-label="Scroll projects right"
+                onclick="scrollHomeShelf('recentGrid',1)"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  width="20"
+                  height="20"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  aria-hidden="true"
+                >
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="m10.5 8 4 4-4 4" />
+                </svg>
+              </button>
+            </div>
+          </section>
+          <section class="front-panel front-shelf" id="homeDiscover" aria-labelledby="frontTrendingTitle">
+            <div class="section front-bar">
+              <h2 id="frontTrendingTitle">Trending this week</h2>
+              <button onclick="explore();setExploreOrder('trending')">View all</button>
+            </div>
+            <div class="landing-shelf-row">
+              <button
+                class="shelf-arrow"
+                aria-label="Scroll projects left"
+                onclick="scrollHomeShelf('popularGrid',-1)"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  width="20"
+                  height="20"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  aria-hidden="true"
+                >
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="m13.5 8-4 4 4 4" />
+                </svg>
+              </button>
+              <div
+                id="popularGrid"
+                class="grid front-track"
+                aria-label="Trending projects"
+                tabindex="0"
+              ></div>
+              <button
+                class="shelf-arrow"
+                aria-label="Scroll projects right"
+                onclick="scrollHomeShelf('popularGrid',1)"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  width="20"
+                  height="20"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  aria-hidden="true"
+                >
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="m10.5 8 4 4-4 4" />
+                </svg>
+              </button>
+            </div>
+          </section>
+
+        </section>
+
+        <section id="libraryPage" class="community-page" hidden></section>
+        <section id="communityPage" class="community-page" hidden></section>
+        <section id="createPage" hidden></section>
+        <section id="messagesPage" hidden></section>
+        <section id="adminPage" class="admin-panel" aria-label="Administration" hidden></section>
+        <div id="profilebox"></div>
+        <section id="draftsPanel" hidden></section>
+        <div class="section" id="projectHeading">
+          <h2 id="heading">Community projects</h2>
+          <button class="muted" onclick="explore()">Explore all →</button>
+        </div>
+        <div id="searchTabs" class="search-tabs" hidden></div>
+        <div id="exploreTools" class="discovery-tools" hidden></div>
+        <div class="filters" id="filters"></div>
+        <section id="creatorResults" class="creator-results" hidden></section>
+        <div class="grid" id="grid"></div>
+        <section id="profileComments" hidden></section>
+      </main>
+      <footer>Brixvo Beta 0.4.27</footer>
+      <div class="overlay" id="overlay" onclick="if(event.target===this)closeModal()">
+        <div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Project or settings"></div>
+      </div>
+    </div>
+
+    <div id="profileTransition" class="profile-transition" hidden role="status" aria-live="polite">
+      <div class="switch-content">
+        <div class="switch-brand">
+          <img src="assets/logo.png" alt="" />
+          <span>Brixvo</span>
+        </div>
+        <div id="switchAvatar" class="switch-avatar"></div>
+        <h2 id="switchName"></h2>
+        <p id="switchHandle"></p>
+        <span class="switch-caption">Switching profile…</span>
+        <div class="switch-progress" aria-hidden="true"></div>
+      </div>
+    </div>
+    <script defer src="beta0427/config.js"></script>
+    <script
+      defer
+      src="vendor/supabase-2.120.1.js"
+    ></script>
+    <script defer src="beta0427/app.js"></script>
+    <script defer src="beta0427/community.js"></script>
+    <script defer src="beta0427/messages.js"></script>
+    <script defer src="beta0427/profile-comments.js"></script>
+    <script defer src="beta0427/account.js"></script>
+    <script defer src="beta0427/replies.js"></script>
+    <script defer src="beta0427/admin.js"></script>
+    <script defer src="beta0427/linked-profiles.js"></script>
+    <script defer src="beta0427/creation.js"></script>
+    <script defer src="beta0427/community-pages.js"></script>
+    <script defer src="beta0427/discovery.js"></script>
+    <script defer src="beta0427/extras.js"></script>
+    <script defer src="beta0427/project-page.js"></script>
+    <script defer src="beta0427/global-runs.js"></script>
+    <script defer src="beta0427/launch.js"></script>
+    <script defer src="beta0427/project-urls.js"></script>
+    <script defer src="beta0427/featured.js"></script>
+    <script defer src="beta0427/studios.js"></script>
+    <script defer src="beta0427/discover-more.js"></script>
+    <script defer src="modern/project-cards-0427.js"></script>
+    <script defer src="beta0427/start.js"></script>
+  </body>
+</html>

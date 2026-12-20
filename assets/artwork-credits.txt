@@ -1,0 +1,7 @@
+Hero rocket, ringed planet and video game controller: Twemoji graphics © Twitter, Inc. and other contributors. Licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
+Project: https://github.com/jdecked/twemoji
+Artwork SVG paths sourced via SVG Nexus:
+https://www.svgnexus.com/en/icons/twemoji/twemoji-rocket
+https://www.svgnexus.com/en/icons/twemoji/twemoji-ringed-planet
+https://www.svgnexus.com/en/icons/twemoji/twemoji-video-game
+Original vector geometry and colors retained; resized and embedded in the Brixvo homepage illustration (hero-illustration.svg).

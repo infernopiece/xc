@@ -1,0 +1,27 @@
+/
+  Cache-Control: no-cache
+
+/*
+  X-Content-Type-Options: nosniff
+  Content-Security-Policy: frame-ancestors 'self'; base-uri 'self'; object-src 'none'
+  Referrer-Policy: no-referrer
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+/index.html
+  Cache-Control: no-cache
+/runs-player.html
+  Cache-Control: no-cache
+
+/projects/*
+  Cache-Control: no-cache
+
+/users/*
+  Cache-Control: no-cache
+
+/studios/*
+  Cache-Control: no-cache
+
+/comments/*
+  Cache-Control: no-cache
+
+/news/*
+  Cache-Control: no-cache

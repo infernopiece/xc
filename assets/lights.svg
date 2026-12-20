@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="24" viewBox="0 0 360 24">
+<defs>
+<g id="bulb">
+<path d="M-3 0h6v5h-6z" fill="#272333"/>
+<path d="M-3.1 4q3.1-.9 6.2 0C6 9 3 18 0 18S-6 9-3.1 4" fill="currentColor"/>
+<path d="M-1.5 6q-.8 2 0 5" stroke="white" opacity=".65" stroke-linecap="round" fill="none"/>
+</g>
+</defs>
+<path fill="none" stroke="#272333" stroke-width="1.4" d="M-30 2Q0 11 30 2Q60 13 90 2Q120 10 150 2Q180 13 210 2Q240 10 270 2Q300 12 330 2Q360 11 390 2"/>
+<use href="#bulb" transform="translate(30 1) rotate(8)" color="#ff5374"/>
+<use href="#bulb" transform="translate(90 1) rotate(-7)" color="#39e2e4"/>
+<use href="#bulb" transform="translate(150 1) rotate(4)" color="#ffd268"/>
+<use href="#bulb" transform="translate(210 1) rotate(-9)" color="#58db97"/>
+<use href="#bulb" transform="translate(270 1) rotate(6)" color="#ff759a"/>
+<use href="#bulb" transform="translate(330 1) rotate(-3)" color="#4cceff"/>
+</svg>

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' https://cdn.jsdelivr.net blob:; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; font-src data:; connect-src data: blob:; worker-src blob:;"
+    />
+    <title>Project player</title>
+    <style>
+      html,
+      body,
+      #stage {
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        overflow: hidden;
+      }
+      body {
+        background: white;
+        font:
+          14px system-ui,
+          sans-serif;
+      }
+      #message {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        background: #fff;
+        color: #333;
+        padding: 12px;
+        text-align: center;
+        box-sizing: border-box;
+      }
+      #message[hidden] {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="stage"></div>
+    <div id="message" role="status">Loading project…</div>
+    <script src="https://cdn.jsdelivr.net/npm/@turbowarp/scaffolding@0.4.0/dist/scaffolding-min.js"></script>
+    <script>
+      let player = null,
+        variable = null,
+        parentOrigin = null,
+        total = 0,
+        initialized = false;
+      const message = document.getElementById('message');
+      function send(type) {
+        parent.postMessage({ type }, parentOrigin || '*');
+      }
+      function showError(text) {
+        message.textContent = text;
+        message.hidden = false;
+      }
+      window.addEventListener('message', async (event) => {
+        if (event.source !== parent || (parentOrigin && event.origin !== parentOrigin)) return;
+        const data = event.data;
+        if (!data || typeof data !== 'object') return;
+        if (data.type === 'init' && !initialized && data.buffer instanceof ArrayBuffer) {
+          initialized = true;
+          parentOrigin = event.origin;
+          try {
+            player = new Scaffolding.Scaffolding();
+            player.shouldConnectPeripherals = false;
+            player.setup();
+            player.appendTo(document.getElementById('stage'));
+            await player.loadProject(data.buffer);
+            variable = player.vm.runtime.getTargetForStage().variables.brixvoRuns;
+            if (!variable || variable.name !== 'Runs') throw Error('Runs variable not found.');
+            send('ready');
+          } catch (error) {
+            showError('Could not load project.');
+            send('failed');
+          }
+        } else if (data.type === 'run' && variable && Number.isSafeInteger(data.total) && data.total > 0) {
+          total = Math.max(total, data.total);
+          variable.value = total - 1;
+          message.hidden = true;
+          player.greenFlag();
+        } else if (
+          data.type === 'sync' &&
+          variable &&
+          Number.isSafeInteger(data.total) &&
+          data.total >= total
+        ) {
+          total = data.total;
+          variable.value = total;
+        } else if (data.type === 'error') {
+          showError(String(data.message || 'Could not save run. Press the green flag to retry.'));
+        }
+      });
+      send('boot');
+    </script>
+  </body>
+</html>
