@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <base href="/" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Not Brixvo · Beta 0.4.27</title>
+    <title>Brixvo · Beta 0.4.27</title>
     <meta name="build" content="beta-0.4.27" />
     <meta name="robots" content="noindex,nofollow" />
     <link rel="icon" href="assets/favicon.png" type="image/png" />
@@ -17,18 +17,18 @@
       </filter>
     </svg>
 
-    <section id="authPage" class="auth-page" aria-label="Not Brixvo account">
+    <section id="authPage" class="auth-page" aria-label="Brixvo account">
       <div class="auth-layout">
         <div class="auth-brand">
           <img src="assets/logo.png" alt="" />
-          <img class="brand-wordmark" src="assets/wordmark.svg" alt="Not Brixvo" />
+          <img class="brand-wordmark" src="assets/wordmark.svg" alt="Brixvo" />
         </div>
         <div class="auth-content" id="authContent">
           <span class="boot-spinner" id="bootIndicator" role="status" aria-label="Loading account"></span>
         </div>
       </div>
       <div class="auth-footer">
-        <span>Not Brixvo Beta 0.4.27</span>
+        <span>Brixvo Beta 0.4.27</span>
         <button onclick="toggleTheme()">Switch theme</button>
       </div>
     </section>
@@ -36,7 +36,7 @@
       (() => {
         const content = document.getElementById('authContent');
         let timer;
-        let stage = 'the Not Brixvo scripts';
+        let stage = 'the Brixvo scripts';
         let failedFile = '';
         function offerRecovery() {
           const spinner = content.querySelector('#bootIndicator');
@@ -57,12 +57,12 @@
         window.watchAccount();
       })();
     </script>
-    <noscript>Enable JavaScript to sign in to Not Brixvo.</noscript>
+    <noscript>Enable JavaScript to sign in to Brixvo.</noscript>
     <script src="beta0427/appearance.js"></script>
     <div id="siteShell" hidden>
       <header class="site-header">
         <div class="topbar">
-          <button class="brand" aria-label="Not Brixvo home" onclick="goHome()">
+          <button class="brand" aria-label="Brixvo home" onclick="goHome()">
             <img class="brand-symbol" src="assets/logo.png" alt="" />
             <img class="brand-wordmark" src="assets/wordmark.svg" alt="" />
           </button>
@@ -84,7 +84,7 @@
             </svg>
             <input
               class="search"
-              placeholder="Search Not Brixvo"
+              placeholder="Search Brixvo"
               oninput="searchProjects()"
               id="search"
               aria-label="Search projects, creators and studios"
@@ -401,7 +401,7 @@
             </section>
             <section class="front-panel home-news-panel" aria-labelledby="frontNewsTitle">
               <div class="section front-bar">
-                <h2 id="frontNewsTitle">Not Brixvo News</h2>
+                <h2 id="frontNewsTitle">Brixvo News</h2>
                 <button onclick="communityPage('Announcements')">View all</button>
               </div>
               <div id="homeNews" class="front-news front-body">
@@ -530,7 +530,7 @@
         <div class="grid" id="grid"></div>
         <section id="profileComments" hidden></section>
       </main>
-      <footer>Not Brixvo Beta 0.4.27</footer>
+      <footer>Brixvo Beta 0.4.27</footer>
       <div class="overlay" id="overlay" onclick="if(event.target===this)closeModal()">
         <div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Project or settings"></div>
       </div>
@@ -540,7 +540,7 @@
       <div class="switch-content">
         <div class="switch-brand">
           <img src="assets/logo.png" alt="" />
-          <span>Not Brixvo</span>
+          <span>Brixvo</span>
         </div>
         <div id="switchAvatar" class="switch-avatar"></div>
         <h2 id="switchName"></h2>
